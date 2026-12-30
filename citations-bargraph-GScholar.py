@@ -276,7 +276,14 @@ def generate_citation_bargraph(filename, years: list, cit_years: list, name: str
                         ')\n' + summary_str
                  )
     ax.set_xticks(x)
-    ax.set_xticklabels(years, rotation=rotation)
+    label_kwargs = {}
+    if rotation % 90:
+        # Anchor the end of each diagonal label nearest the axis to its tick.
+        label_kwargs = {
+            'ha': 'right' if rotation % 360 < 180 else 'left',
+            'rotation_mode': 'anchor',
+        }
+    ax.set_xticklabels(years, rotation=rotation, **label_kwargs)
 
     autolabel(ax, rects1)
     fig.tight_layout()
